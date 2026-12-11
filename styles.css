@@ -1,0 +1,167 @@
+ :root {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --bg-soft: #11151a;
+  --panel: #171c22;
+  --line: rgba(255,255,255,.10);
+  --white: #f8f8f5;
+  --muted: #a4adb5;
+  --faint: #727d87;
+  --coral: #ff6b4a;
+  --coral-light: #ff8b70;
+  --mint: #50e0b0;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(80,224,176,.09), transparent 34rem),
+    radial-gradient(ellipse at 85% 8%, rgba(255,107,74,.10), transparent 28rem),
+    var(--bg);
+  color: var(--white);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  min-height: 100vh;
+  width: min(100% - 40px, 1120px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding-top: 28px;
+  font-size: 1.2rem;
+  font-weight: 850;
+  letter-spacing: -.045em;
+}
+.brand__logo { width: 38px; height: 38px; object-fit: contain; }
+.confirmation {
+  width: min(100%, 510px);
+  margin: auto;
+  padding: 54px 48px 46px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: linear-gradient(155deg, rgba(255,255,255,.045), rgba(255,255,255,.012)), rgba(17,21,26,.78);
+  box-shadow: 0 28px 80px rgba(0,0,0,.35);
+  position: relative;
+  overflow: hidden;
+}
+.confirmation::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  top: -150px;
+  left: calc(50% - 110px);
+  background: rgba(80,224,176,.16);
+  filter: blur(35px);
+  pointer-events: none;
+}
+.success-mark {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 25px;
+  border-radius: 26px;
+  color: var(--mint);
+  border: 1px solid rgba(80,224,176,.28);
+  background: rgba(80,224,176,.10);
+  box-shadow: 0 12px 35px rgba(80,224,176,.08);
+}
+.success-mark svg { width: 48px; height: 48px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(80,224,176,.23);
+  border-radius: 999px;
+  background: rgba(80,224,176,.07);
+  color: #baf8e4;
+  font-size: .76rem;
+  font-weight: 700;
+}
+.eyebrow__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(80,224,176,.12);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 6vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -.065em;
+  font-weight: 850;
+}
+h1 span { color: var(--coral); }
+.description {
+  max-width: 390px;
+  margin: 19px auto 28px;
+  color: var(--muted);
+  font-size: .98rem;
+  line-height: 1.75;
+}
+.next-step {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  text-align: left;
+  border: 1px solid rgba(255,107,74,.20);
+  border-radius: 18px;
+  background: rgba(255,107,74,.055);
+}
+.next-step__icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--coral-light);
+  background: rgba(255,107,74,.12);
+}
+.next-step__icon svg { width: 24px; height: 24px; }
+.next-step strong { display: block; margin-bottom: 4px; font-size: .9rem; }
+.next-step p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+.footnote { margin: 25px 0 0; color: var(--faint); font-size: .82rem; }
+.footer { padding: 24px 0 27px; color: var(--faint); font-size: .76rem; text-align: center; }
+.footer span { color: var(--coral); padding-left: 3px; }
+@media (max-width: 560px) {
+  .page { width: min(100% - 30px, 440px); }
+  .brand { padding-top: 20px; font-size: 1.08rem; }
+  .brand__logo { width: 34px; height: 34px; }
+  .confirmation {
+    margin: 42px 0;
+    padding: 38px 22px 32px;
+    border-radius: 25px;
+  }
+  .success-mark { width: 72px; height: 72px; border-radius: 23px; margin-bottom: 22px; }
+  .success-mark svg { width: 43px; height: 43px; }
+  .description { font-size: .92rem; margin: 16px auto 24px; }
+  .next-step { padding: 14px; gap: 12px; }
+  .next-step p { font-size: .8rem; }
+  .footer { padding: 0 0 18px; }
+}
+@media (max-width: 360px) {
+  .confirmation { padding-inline: 17px; }
+  .eyebrow { font-size: .7rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .confirmation { animation: appear .55s ease-out both; }
+  @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+}
